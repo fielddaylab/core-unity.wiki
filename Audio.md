@@ -30,7 +30,7 @@ This informal implementation guide is a work in progress for engineers to use th
 
 The audio system is stored in the `FieldDay.Audio` namespace. You'll need to add the statement `using FieldDay.Audio;` to the top of any scripts using it.
 
-## [Sfx]
+## Sfx
 This is the public API class of the audio system. This class provides a comprehensive set of methods for playing, stopping, querying, and modifying audio clips, sources, and mix states. The class is designed to be used throughout the game to trigger and control sound effects in a flexible and centralized manner. Queues up audio playback commands, which the system batches to play at a later time. change playing events or set mix states.
 
 Example Usage: 
@@ -85,16 +85,11 @@ Unique ID instance to a playing instance of an AudioEvent \- i.e. a Voice. Assig
   - **SetMixStateEnabled** sets the MixState instantly to 1 or 0, using the default envelope defined in the MixState.
   - **SetMixStateTarget** interpolates to a given value using the default envelope defined in the MixState.
 
-## **AudioEvent**
+## [``AudioEvent``](../blob/develop/Assets/FieldDay/Audio/AudioHandle.cs)
 
 Binding between a name and a set of playback samples. Collects multiple samples (sound files) with a list of playback parameters. These each have a “base” and a min/max modifier for randomization. Often preloaded at the load time.
 
-- Volume
-- Pitch
-- Pan
-- Delay
-  - Not FX Delay \- just a seconds pause before the audio begins playing.
-- Randomize Start Time is useful for loops that will be stopping and starting \- so that it’s not obvious.
+- **Randomize Start Time** useful for loops that will be stopping and starting \- so that it’s not obvious.
 
 ## **AudioBus**
 
@@ -119,9 +114,9 @@ Effects
 
 - Doppler, Reverb Zones
 
-Note: a Default Emitter can be created for simple audio events
+Note: A default Emitter can be created for simple audio events
 
-## Audio Mix State
+## AudioMixState
 
 Captures a certain set of parameter modifications to apply to buses. For example, a “VO Duck” Audio Mix State can change the volume, pitch, and filter of different audio states when activated.
 
