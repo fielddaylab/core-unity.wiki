@@ -30,9 +30,43 @@ This informal implementation guide is a work in progress for engineers to use th
 
 The audio system is stored in the `FieldDay.Audio` namespace. You'll need to add the statement `using FieldDay.Audio;` to the top of any scripts using it.
 
-## Sfx
+## [Sfx]
+This is the public API class of the audio system. This class provides a comprehensive set of methods for playing, stopping, querying, and modifying audio clips, sources, and mix states. The class is designed to be used throughout the game to trigger and control sound effects in a flexible and centralized manner. Queues up audio playback commands, which the system batches to play at a later time. change playing events or set mix states.
 
-This is the public API class of the audio system. Queues up audio playback commands, which the engine runs through to play AudioEvents, change playing events or set mix states.
+Example Usage: 
+```c#
+// Play a sound effect by event ID
+Sfx.Play(EventIds.MySound);
+
+// Play a sound effect at a specific transform with custom arguments
+Sfx.Play(EventIds.MySound, myTransform, new SfxPlayArgs { Volume = 0.5f, Pitch = 1.2f });
+
+// Stop a sound effect immediately
+Sfx.Stop(myAudioHandle);
+
+// Stop a sound effect with a fade-out
+Sfx.Stop(myAudioHandle, 0.5f);
+
+// Stop all sounds with a specific tag
+Sfx.StopAllWithTag(EventIds.MyTag);
+
+// Set the volume of a specific sound
+Sfx.SetVolume(myAudioHandle, 0.5f, 0.2f);
+
+// Pause a sound
+Sfx.SetPaused(myAudioHandle, true);
+
+// Seek to 2 seconds into the sound
+Sfx.Seek(myAudioHandle, 2.0f);
+```
+### Supporting Types
+``SfxPlayArgs`` Struct
+A struct used to pass optional playback arguments:
+
+* [Volume](): Playback volume.
+* [Pitch](): Playback pitch.
+* [Delay](): Delay before playback starts.
+* [Pan](): Stereo pan.
 
 ### Voice
 
