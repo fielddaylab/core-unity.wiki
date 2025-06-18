@@ -148,6 +148,8 @@ Soundscapes should give each instance of an AudioEvent that they play (i.e. a Vo
 
 Found under Engine \-\> Audio
 
+![image](https://github.com/user-attachments/assets/516be3eb-620d-4e1f-8118-e1ffaf2e6e3c)
+
 Includes options to:
 
 - Display Voices - Shows the voice's AudioClip name. “L” at the end indicates that the audio is looping.
